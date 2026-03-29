@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Houses Stars | Luxury Real Estate Pakistan</title>
+  <meta name="description" content="Luxury real estate website for Houses Stars in Pakistan with premium property listings, save property, cart, services, testimonials, and contact form." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d10;
+      --bg-soft: #12161b;
+      --card: rgba(255,255,255,0.05);
+      --text: #f5f7fa;
+      --muted: #b6bdc7;
+      --gold: #d4af37;
+      --gold-soft: #f5dd8e;
+      --line: rgba(255,255,255,0.09);
+      --shadow: 0 20px 60px rgba(0,0,0,0.35);
+      --container: 1180px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(212,175,55,0.12), transparent 26%),
+        radial-gradient(circle at top right, rgba(212,175,55,0.07), transparent 24%),
+        linear-gradient(180deg, #090b0e 0%, #101419 100%);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, video { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    .container { width: min(92%, var(--container)); margin: 0 auto; }
+    .section { padding: 90px 0; }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      line-height: 1.08;
+      margin-bottom: 14px;
+    }
+    .section-subtitle { color: var(--muted); max-width: 760px; font-size: 1rem; }
+    .eyebrow {
+      display: inline-block;
+      margin-bottom: 16px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(212,175,55,0.25);
+      background: rgba(212,175,55,0.08);
+      color: var(--gold-soft);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      font-weight: 700;
+    }
+    .glass {
+      background: var(--card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: none;
+      border-radius: 999px;
+      padding: 14px 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #121212;
+      box-shadow: 0 12px 30px rgba(212,175,55,0.25);
+    }
+    .btn-outline {
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-icon { min-width: 46px; padding: 12px 14px; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background: rgba(10,12,16,0.75);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .navbar {
+      min-height: 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      flex-shrink: 0;
+      min-width: 0;
+    }
+    .brand-mark {
+       width: 73px;
+      height: 54px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 10px 28px rgba(212,175,55,0.18);
+      background: rgba(255,255,255,0.04);
+    }
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .brand-text small {
+      display: block;
+      color: var(--gold-soft);
+      line-height: 1;
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      margin-bottom: 3px;
+    }
+    .nav-links, .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-links {
+      flex: 1;
+      justify-content: center;
+      min-width: 0;
+      flex-wrap: nowrap;
+    }
+    .nav-cta { flex-shrink: 0; }
+    .nav-links a {
+      color: var(--muted);
+      transition: 0.25s ease;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--text); }
+    .mobile-actions {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      margin-left: auto;
+      margin-right: 10px;
+    }
+    .mobile-count-btn {
+      padding: 10px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      font-weight: 700;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .mobile-count-btn span { color: var(--gold-soft); }
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+    }
+    .menu-toggle span {
+      width: 27px;
+      height: 2px;
+      background: #fff;
+      border-radius: 999px;
+    }
+
+    .hero { padding: 58px 0 76px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 30px;
+      align-items: center;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 6vw, 5.8rem);
+      line-height: 0.98;
+      margin-bottom: 18px;
+      max-width: 720px;
+    }
+    .hero p { color: var(--muted); font-size: 1.04rem; max-width: 650px; margin-bottom: 26px; }
+    .hero-tags, .hero-actions, .topbar-meta { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-tags { margin-bottom: 26px; }
+    .hero-actions { gap: 14px; margin-bottom: 24px; }
+    .topbar-meta { margin-bottom: 18px; gap: 12px; }
+    .tag, .mini-pill {
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.08);
+      font-size: 0.92rem;
+      color: #e9edf1;
+    }
+    .mini-pill { color: var(--muted); }
+    .mini-pill strong { color: var(--gold-soft); margin-left: 6px; }
+    .hero-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .stat { padding: 20px; border-radius: 18px; }
+    .stat strong { display: block; font-size: 1.8rem; color: var(--gold-soft); margin-bottom: 6px; }
+    .stat span { color: var(--muted); font-size: 0.94rem; }
+    .hero-image-wrap {
+      position: relative;
+      min-height: 640px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+      background: #0f1216;
+    }
+    .hero-image-wrap video { width: 100%; height: 100%; object-fit: cover; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(0,0,0,0.14) 8%, rgba(0,0,0,0.78) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 26px;
+    }
+    .hero-info { width: 100%; border-radius: 22px; padding: 20px; }
+    .hero-info h3 { margin-bottom: 8px; font-size: 1.2rem; }
+    .hero-info p { margin-bottom: 0; font-size: 0.95rem; color: #d5dce4; }
+    .floating-box {
+      position: absolute;
+      top: 28px;
+      right: 22px;
+      width: 250px;
+      padding: 18px;
+      border-radius: 22px;
+    }
+    .floating-box small { color: var(--muted); display: block; margin-bottom: 6px; }
+    .floating-box strong { font-size: 1.25rem; color: var(--gold-soft); }
+
+    .search-panel { margin-top: -34px; position: relative; z-index: 2; }
+    .search-bar {
+      padding: 22px;
+      border-radius: 28px;
+      display: grid;
+      grid-template-columns: 1.1fr 1fr 1fr 0.8fr auto;
+      gap: 14px;
+      align-items: center;
+    }
+    .field {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px;
+      padding: 12px 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 700;
+    }
+    .field input, .field select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: var(--text);
+    }
+    .field select option { color: #111; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 16px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .filter-tabs { display: flex; flex-wrap: wrap; gap: 10px; }
+    .filter-btn {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.03);
+      color: var(--text);
+      padding: 10px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.2s ease;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #111;
+      border-color: transparent;
+    }
+    .properties-grid, .services-grid, .testimonials-grid, .features-grid {
+      display: grid;
+      gap: 22px;
+    }
+    .properties-grid, .features-grid, .services-grid, .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .property-card, .feature-card, .service-card, .testimonial-card, .contact-card {
+      border-radius: 24px;
+      overflow: hidden;
+      transition: 0.3s ease;
+    }
+    .property-card:hover, .feature-card:hover, .service-card:hover, .testimonial-card:hover {
+      transform: translateY(-7px);
+    }
+    .property-image { position: relative; height: 270px; overflow: hidden; }
+    .property-image video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+      background: #0f1216;
+    }
+    .property-card:hover .property-image video { transform: scale(1.05); }
+    .property-badge, .property-price {
+      position: absolute;
+      z-index: 2;
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      backdrop-filter: blur(12px);
+    }
+    .property-badge {
+      top: 14px;
+      left: 14px;
+      background: rgba(17,17,17,0.55);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .property-price {
+      bottom: 14px;
+      left: 14px;
+      background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+      color: #111;
+    }
+    .property-content { padding: 22px; }
+    .property-content h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .property-location { color: var(--muted); margin-bottom: 16px; }
+    .property-meta {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      color: var(--muted);
+      font-size: 0.92rem;
+      margin-bottom: 16px;
+    }
+    .property-meta span {
+      padding: 7px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+    .property-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    .feature-card, .service-card, .testimonial-card, .contact-card { padding: 24px; }
+    .icon-box {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(212,175,55,0.12);
+      color: var(--gold-soft);
+      font-size: 1.4rem;
+      margin-bottom: 18px;
+    }
+    .feature-card h3, .service-card h3, .testimonial-card h3 { margin-bottom: 10px; }
+    .feature-card p, .service-card p, .testimonial-card p { color: var(--muted); }
+
+    .about-grid, .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .about-image {
+      min-height: 520px;
+      border-radius: 30px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: var(--shadow);
+    }
+    .about-image img { width: 100%; height: 100%; object-fit: cover; }
+    .about-list { display: grid; gap: 14px; margin-top: 24px; }
+    .about-item {
+      padding: 16px 18px;
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+
+    form { display: grid; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .input {
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--text);
+      outline: none;
+    }
+    textarea.input { min-height: 150px; resize: vertical; }
+    .contact-info { display: grid; gap: 16px; }
+    .contact-item {
+      padding: 18px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .contact-item strong { display: block; margin-bottom: 5px; }
+    .status-message {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-weight: 600;
+    }
+    .status-message.success {
+      display: block;
+      background: rgba(57,199,122,0.12);
+      border: 1px solid rgba(57,199,122,0.28);
+      color: #89f0b4;
+    }
+
+    .cart-panel {
+      position: fixed;
+      top: 96px;
+      right: 20px;
+      width: min(360px, calc(100vw - 32px));
+      z-index: 998;
+      border-radius: 24px;
+      padding: 20px;
+      display: none;
+    }
+    .cart-panel.show { display: block; }
+    .cart-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      gap: 10px;
+    }
+    .cart-items {
+      display: grid;
+      gap: 12px;
+      margin-bottom: 16px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+    .cart-item {
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .cart-item strong { display: block; margin-bottom: 4px; }
+    .cart-item span { color: var(--muted); font-size: 0.92rem; }
+    .cart-empty { color: var(--muted); font-size: 0.95rem; }
+    .remove-btn {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.12);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+
+    footer {
+      padding: 32px 0 40px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      color: var(--muted);
+    }
+    .footer-wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1001;
+    }
+    .modal.show { display: flex; }
+    .modal-content {
+      width: min(980px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      border-radius: 28px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      z-index: 2;
+    }
+    .modal-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; }
+    .modal-image video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      background: #0f1216;
+    }
+    .modal-body { padding: 32px; }
+    .modal-body h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+    .modal-price { color: var(--gold-soft); font-size: 1.45rem; font-weight: 800; margin-bottom: 18px; }
+    .modal-location, .modal-description { color: var(--muted); margin-bottom: 18px; }
+    .modal-meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .modal-meta div {
+      padding: 14px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (max-width: 1180px) {
+      .nav-links { gap: 12px; }
+      .nav-cta { gap: 10px; }
+      .nav-cta .btn { padding: 12px 16px; }
+    }
+    @media (max-width: 1080px) {
+      .hero-grid, .about-grid, .contact-grid, .modal-grid { grid-template-columns: 1fr; }
+      .properties-grid, .features-grid, .services-grid, .testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+      .search-bar { grid-template-columns: 1fr 1fr; }
+      .hero-image-wrap { min-height: 540px; }
+    }
+    @media (max-width: 980px) {
+      .cart-panel {
+        top: auto;
+        bottom: 18px;
+        right: 16px;
+        left: 16px;
+        width: auto;
+      }
+    }
+    @media (max-width: 820px) {
+      .nav-links, .nav-cta { display: none; }
+      .mobile-actions { display: flex; }
+      .menu-toggle { display: flex; }
+      .mobile-menu { display: none; padding: 16px 0 22px; }
+      .mobile-menu.show { display: block; }
+      .mobile-links { display: grid; gap: 10px; }
+      .mobile-links a {
+        padding: 14px 16px;
+        border-radius: 14px;
+        border: 1px solid rgba(255,255,255,0.08);
+        background: rgba(255,255,255,0.03);
+        color: var(--text);
+        text-align: left;
+      }
+      .hero-stats, .form-row, .properties-grid, .features-grid, .services-grid, .testimonials-grid, .search-bar {
+        grid-template-columns: 1fr;
+      }
+      .hero h1 { font-size: clamp(2.5rem, 10vw, 4rem); }
+      .floating-box { position: static; width: 100%; margin-top: 14px; }
+      .section { padding: 75px 0; }
+    }
+    @media (max-width: 520px) {
+      .navbar { min-height: 76px; }
+      .hero { padding-top: 34px; }
+      .hero-image-wrap { min-height: 420px; }
+      .property-image { height: 220px; }
+      .modal-body { padding: 24px 18px; }
+      .modal-body h2 { font-size: 1.8rem; }
+      .modal-meta { grid-template-columns: 1fr; }
+      .mobile-count-btn { padding: 9px 10px; font-size: 0.88rem; }
+    }
+.mobile-menu {
+  display: none;
+}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav class="navbar">
+        <a href="#home" class="brand">
+          <div class="brand-mark">
+            <img src="assets/images/logo.png" alt="Houses Stars logo">
+          </div>
+         
+        </a>
+
+        <div class="nav-links">
+          <a href="#home" class="active">Home</a>
+          <a href="#properties">Properties</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+
+        <div class="nav-cta">
+          <button class="btn btn-outline" id="savedBtn">Saved <span id="savedCount">0</span></button>
+          <button class="btn btn-outline" id="cartBtn">Cart <span id="cartCount">0</span></button>
+          <a href="#contact" class="btn btn-primary">Book Inspection</a>
+        </div>
+
+        <div class="mobile-actions">
+          <button class="mobile-count-btn" id="mobileSavedBtn">Saved <span id="mobileSavedCount">0</span></button>
+          <button class="mobile-count-btn" id="mobileCartBtn">Cart <span id="mobileCartCount">0</span></button>
+        </div>
+
+        <div class="menu-toggle" id="menuToggle">
+          <span></span><span></span><span></span>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-links">
+          <a href="#home">Home</a>
+          <a href="#properties">Properties</a>
+          <a href="#about">About</a>
+          <a href="#services">Services</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="reveal">
+          <span class="eyebrow">Premium Real Estate Experience</span>
+          <h1>Own a Home That Speaks Class, Comfort, and Status.</h1>
+          <p>Houses Stars helps high-value clients across Pakistan discover exceptional homes, prime investment properties, and luxury developments with a polished experience from inquiry to closing.</p>
+
+          <div class="hero-tags">
+            <div class="tag">Luxury Apartments</div>
+            <div class="tag">Smart Homes</div>
+            <div class="tag">Premium Estates</div>
+            <div class="tag">Trusted Advisory</div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#properties" class="btn btn-primary">Explore Properties</a>
+            <a href="#about" class="btn btn-outline">Learn More</a>
+          </div>
+
+          <div class="topbar-meta">
+            <div class="mini-pill">Location <strong>Pakistan</strong></div>
+            <div class="mini-pill">Markets <strong>Islamabad · Lahore · Karachi</strong></div>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat glass"><strong>250+</strong><span>Prime Properties</span></div>
+            <div class="stat glass"><strong>98%</strong><span>Client Satisfaction</span></div>
+            <div class="stat glass"><strong>12+</strong><span>Luxury Estates Covered</span></div>
+          </div>
+        </div>
+
+        <div class="reveal">
+          <div class="hero-image-wrap">
+            <video autoplay muted loop playsinline poster="assets/videos/hero-poster.jpg" aria-label="Luxury property showcase video">
+              <source src="assets/videos/img1 (1).mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="hero-overlay">
+              <div class="hero-info glass">
+                <h3>Signature Properties for Modern Living</h3>
+                <p>From waterfront villas to elegant duplexes and smart urban apartments, we present homes that fit both lifestyle and legacy.</p>
+              </div>
+            </div>
+            <div class="floating-box glass">
+              <small>Featured Listing</small>
+              <strong>PKR 85 Cr</strong>
+              <p>5 Bed Smart Villa · DHA Phase 6, Lahore</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="search-panel">
+      <div class="container">
+        <div class="search-bar glass reveal">
+          <div class="field"><label>Keyword</label><input type="text" id="searchInput" placeholder="Search by title or location"></div>
+          <div class="field"><label>Type</label><select id="typeFilter"><option value="all">All Types</option><option value="villa">Villa</option><option value="duplex">Duplex</option><option value="apartment">Apartment</option><option value="penthouse">Penthouse</option></select></div>
+          <div class="field"><label>Price Range</label><select id="priceFilter"><option value="all">Any Price</option><option value="low">Below PKR 30 Cr</option><option value="mid">PKR 30 Cr - 70 Cr</option><option value="high">Above PKR 70 Cr</option></select></div>
+          <div class="field"><label>Status</label><select id="statusFilter"><option value="all">All Status</option><option value="sale">For Sale</option><option value="rent">For Rent</option></select></div>
+          <button class="btn btn-primary" id="searchBtn">Search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="properties">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Exclusive Listings</span>
+            <h2 class="section-title">Featured Properties</h2>
+            <p class="section-subtitle">Carefully curated homes and developments designed for comfort, security, prestige, and long-term value, now showcased with local video previews for a more premium browsing experience.</p>
+          </div>
+          <div class="filter-tabs">
+            <button class="filter-btn active" data-category="all">All</button>
+            <button class="filter-btn" data-category="sale">For Sale</button>
+            <button class="filter-btn" data-category="rent">For Rent</button>
+            <button class="filter-btn" data-category="luxury">Luxury</button>
+          </div>
+        </div>
+        <div class="properties-grid" id="propertiesGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Why Choose Us</span>
+            <h2 class="section-title">Built for Trust, Luxury, and Results</h2>
+            <p class="section-subtitle">We position every client for smarter property decisions with premium service delivery and a strong market eye.</p>
+          </div>
+        </div>
+        <div class="features-grid">
+          <div class="feature-card glass reveal"><div class="icon-box">🏡</div><h3>Premium Listings</h3><p>Access verified properties in highly desirable locations with luxury finishing and strong investment value.</p></div>
+          <div class="feature-card glass reveal"><div class="icon-box">🔐</div><h3>Verified Transactions</h3><p>Every property process is handled with due diligence, documentation checks, and a clear advisory approach.</p></div>
+          <div class="feature-card glass reveal"><div class="icon-box">📈</div><h3>Investment Guidance</h3><p>Whether buying to live or invest, we help you identify properties with strong appreciation potential.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div class="about-image reveal"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1200&q=80" alt="Interior luxury living room"></div>
+        <div class="reveal">
+          <span class="eyebrow">About Houses Stars</span>
+          <h2 class="section-title">A Refined Real Estate Brand for Modern Clients</h2>
+          <p class="section-subtitle">Houses Stars is positioned as a premium real estate brand focused on elegant homes, prime developments, and exceptional client experience across Pakistan. We combine market intelligence, presentation excellence, and personalized service.</p>
+          <div class="about-list">
+            <div class="about-item"><strong>Luxury Property Marketing</strong><p>We present homes with a high-end digital experience that builds trust and inspires action.</p></div>
+            <div class="about-item"><strong>Buyer & Investor Support</strong><p>From site inspection to negotiation and acquisition, we help you move with clarity and confidence.</p></div>
+            <div class="about-item"><strong>Relationship-Driven Service</strong><p>Our goal is not just to close deals, but to become your long-term property partner.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">What We Offer</span>
+            <h2 class="section-title">End-to-End Property Services</h2>
+            <p class="section-subtitle">Beyond listings, Houses Stars offers premium support across buying, selling, consulting, and property presentation.</p>
+          </div>
+        </div>
+        <div class="services-grid">
+          <div class="service-card glass reveal"><div class="icon-box">🏙️</div><h3>Property Sales</h3><p>Luxury apartments, duplexes, penthouses, terraces, and detached homes in premium neighborhoods.</p></div>
+          <div class="service-card glass reveal"><div class="icon-box">🧭</div><h3>Property Advisory</h3><p>We guide clients on location choice, budget positioning, investment opportunities, and value assessment.</p></div>
+          <div class="service-card glass reveal"><div class="icon-box">🛋️</div><h3>Interior & Staging</h3><p>Present your property more professionally with styling and presentation support that improves buyer interest.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Client Experience</span>
+            <h2 class="section-title">What Our Clients Say</h2>
+            <p class="section-subtitle">The trust we build with our clients is part of what makes the Houses Stars experience feel premium and dependable.</p>
+          </div>
+        </div>
+        <div class="testimonials-grid">
+          <div class="testimonial-card glass reveal"><h3>Excellent Presentation</h3><p>“The property was presented so professionally that I knew immediately this brand understands premium real estate.”</p><br><strong>— Chinedu E.</strong></div>
+          <div class="testimonial-card glass reveal"><h3>Stress-Free Process</h3><p>“From inspection to documentation, everything felt smooth, organized, and trustworthy.”</p><br><strong>— Adaora N.</strong></div>
+          <div class="testimonial-card glass reveal"><h3>Great Investment Advice</h3><p>“They helped me choose a property that made sense not just for living, but also for long-term returns.”</p><br><strong>— Emeka O.</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-card glass reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="section-title">Let’s Help You Find the Right Property</h2>
+          <p class="section-subtitle" style="margin-bottom: 24px;">Tell us what you are looking for and our team will reach out with premium options tailored to your needs.</p>
+          <form id="contactForm">
+            <div class="form-row">
+              <input class="input" type="text" id="name" placeholder="Full name" required>
+              <input class="input" type="email" id="email" placeholder="Email address" required>
+            </div>
+            <div class="form-row">
+              <input class="input" type="tel" id="phone" placeholder="Phone number" required>
+              <select class="input" id="interest" required>
+                <option value="">What are you interested in?</option>
+                <option>Buying a property</option>
+                <option>Renting a property</option>
+                <option>Property investment</option>
+                <option>Property consultation</option>
+              </select>
+            </div>
+            <textarea class="input" id="message" placeholder="Tell us your preferred location, budget, and property type"></textarea>
+            <div class="status-message" id="formMessage">Your request has been submitted successfully.</div>
+            <button class="btn btn-primary" type="submit">Send Inquiry</button>
+          </form>
+        </div>
+        <div class="reveal">
+          <div class="contact-info">
+            <div class="contact-item"><strong>Office</strong><span>Islamabad, Pakistan</span></div>
+            <div class="contact-item"><strong>Email</strong><span>hello@housesstars.pk</span></div>
+            <div class="contact-item"><strong>Phone</strong><span>+92 307 608 9887</span></div>
+            <div class="contact-item"><strong>Availability</strong><span>Mon - Sat · 9:00 AM to 6:00 PM</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <aside class="cart-panel glass" id="cartPanel">
+    <div class="cart-header">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Property Cart</div>
+        <strong style="font-size:1.1rem;">Selected Properties</strong>
+      </div>
+      <button class="btn btn-outline btn-icon" id="closeCartBtn">✕</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-empty" id="cartEmpty">No properties added yet.</div>
+    <a href="#contact" class="btn btn-primary" style="width:100%; margin-top:10px;">Proceed to Inquiry</a>
+  </aside>
+
+  <footer>
+    <div class="container footer-wrap">
+      <div>© 2026 Houses Stars. All rights reserved.</div>
+      <div>Luxury real estate in Pakistan. Refined experience. Trusted results.</div>
+    </div>
+  </footer>
+
+  <div class="modal" id="propertyModal">
+    <div class="modal-content glass">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-grid">
+        <div class="modal-image">
+          <video id="modalVideo" controls autoplay muted loop playsinline poster="assets/videos/property-poster.jpg">
+            <source id="modalVideoSource" src="assets/videos/property-1.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+          </video>
+        </div>
+        <div class="modal-body">
+          <div class="eyebrow" id="modalStatus">For Sale</div>
+          <h2 id="modalTitle">Property Title</h2>
+          <div class="modal-price" id="modalPrice">PKR 0</div>
+          <div class="modal-location" id="modalLocation">Location</div>
+          <div class="modal-description" id="modalDescription">Description</div>
+          <div class="modal-meta">
+            <div><strong>Bedrooms</strong><br><span id="modalBeds"></span></div>
+            <div><strong>Bathrooms</strong><br><span id="modalBaths"></span></div>
+            <div><strong>Area</strong><br><span id="modalArea"></span></div>
+            <div><strong>Type</strong><br><span id="modalType"></span></div>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn btn-outline" id="modalSaveBtn">♡ Save</button>
+            <button class="btn btn-primary" id="modalCartBtn">＋ Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const properties = [
+      { id: 1, title: '5 Bedroom Smart Villa', location: 'DHA Phase 6, Lahore', price: 'PKR 85 Cr', numericPrice: 85, type: 'villa', status: 'sale', category: 'luxury', beds: 5, baths: 6, area: '720 sqm', image: 'assets/images/property-1.jpg', video: 'assets/videos/hero.mp4', description: 'An ultra-modern smart villa featuring premium finishing, private cinema, rooftop lounge, home automation, and serene estate security.' },
+      { id: 2, title: 'Waterfront Penthouse', location: 'Clifton, Karachi', price: 'PKR 120 Cr', numericPrice: 120, type: 'penthouse', status: 'sale', category: 'luxury', beds: 4, baths: 5, area: '650 sqm', image: 'assets/images/property-2.jpg', video: 'assets/videos/img1 (1).mp4', description: 'A top-tier penthouse with panoramic views, premium kitchen fittings, private elevator access, and exclusive leisure amenities.' },
+      { id: 3, title: 'Luxury Family Duplex', location: 'F-8, Islamabad', price: 'PKR 42 Cr', numericPrice: 42, type: 'duplex', status: 'sale', category: 'all', beds: 5, baths: 5, area: '540 sqm', image: 'assets/images/property-3.jpg', video: 'assets/videos/img1 (3).mp4', description: 'A beautifully finished duplex in a prime district with generous living spaces, walk-in closets, and advanced home security.' },
+      { id: 4, title: 'Executive City Apartment', location: 'Gulberg, Lahore', price: 'PKR 18 Lac / month', numericPrice: 18, type: 'apartment', status: 'rent', category: 'all', beds: 3, baths: 3, area: '230 sqm', image: 'assets/images/property-4.jpg', video: 'assets/videos/img1 (4).mp4', description: 'A serviced luxury apartment designed for professionals who want comfort, prestige, and top location access.' },
+      { id: 5, title: 'Contemporary Terrace Home', location: 'Bahria Town, Islamabad', price: 'PKR 29.5 Cr', numericPrice: 29.5, type: 'duplex', status: 'sale', category: 'all', beds: 4, baths: 4, area: '390 sqm', image: 'assets/images/property-5.jpg', video: 'assets/videos/img5 (1).mp4', description: 'A refined terrace property with elegant interior design, premium estate environment, and impressive rental appeal.' },
+      { id: 6, title: 'Shortlet Signature Apartment', location: 'DHA Phase 8, Karachi', price: 'PKR 85,000 / night', numericPrice: 0.85, type: 'apartment', status: 'rent', category: 'luxury', beds: 2, baths: 2, area: '180 sqm', image: 'assets/images/property-6.jpg', video: 'assets/videos/img5 (2).mp4', description: 'A premium shortlet apartment with ocean-facing ambiance, tasteful furnishing, and a high-end hospitality feel.' }
+    ];
+
+    const propertiesGrid = document.getElementById('propertiesGrid');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const searchInput = document.getElementById('searchInput');
+    const typeFilter = document.getElementById('typeFilter');
+    const priceFilter = document.getElementById('priceFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const searchBtn = document.getElementById('searchBtn');
+    const menuToggle = document.getElementById('menuToggle');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const contactForm = document.getElementById('contactForm');
+    const formMessage = document.getElementById('formMessage');
+    const cartBtn = document.getElementById('cartBtn');
+    const savedBtn = document.getElementById('savedBtn');
+    const mobileCartBtn = document.getElementById('mobileCartBtn');
+    const mobileSavedBtn = document.getElementById('mobileSavedBtn');
+    const cartCount = document.getElementById('cartCount');
+    const savedCount = document.getElementById('savedCount');
+    const mobileCartCount = document.getElementById('mobileCartCount');
+    const mobileSavedCount = document.getElementById('mobileSavedCount');
+    const cartPanel = document.getElementById('cartPanel');
+    const cartItems = document.getElementById('cartItems');
+    const cartEmpty = document.getElementById('cartEmpty');
+    const closeCartBtn = document.getElementById('closeCartBtn');
+
+    const propertyModal = document.getElementById('propertyModal');
+    const modalClose = document.getElementById('modalClose');
+    const modalVideo = document.getElementById('modalVideo');
+    const modalVideoSource = document.getElementById('modalVideoSource');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalLocation = document.getElementById('modalLocation');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalBeds = document.getElementById('modalBeds');
+    const modalBaths = document.getElementById('modalBaths');
+    const modalArea = document.getElementById('modalArea');
+    const modalType = document.getElementById('modalType');
+    const modalStatus = document.getElementById('modalStatus');
+    const modalSaveBtn = document.getElementById('modalSaveBtn');
+    const modalCartBtn = document.getElementById('modalCartBtn');
+
+    let activeCategory = 'all';
+    let cart = [];
+    let saved = [];
+    let currentModalId = null;
+
+    function capitalize(text) {
+      return text.charAt(0).toUpperCase() + text.slice(1);
+    }
+
+    function createPropertyCard(property) {
+      const isSaved = saved.includes(property.id);
+      const isInCart = cart.includes(property.id);
+
+      return `
+        <article class="property-card glass reveal">
+          <div class="property-image">
+            <video autoplay muted loop playsinline poster="${property.image}" aria-label="${property.title} preview video">
+              <source src="${property.video}" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+            <div class="property-badge">${property.status === 'sale' ? 'For Sale' : 'For Rent'}</div>
+            <div class="property-price">${property.price}</div>
+          </div>
+          <div class="property-content">
+            <h3>${property.title}</h3>
+            <div class="property-location">${property.location}</div>
+            <div class="property-meta">
+              <span>${property.beds} Beds</span>
+              <span>${property.baths} Baths</span>
+              <span>${property.area}</span>
+              <span>${capitalize(property.type)}</span>
+            </div>
+            <div class="property-actions">
+              <button class="btn btn-primary" onclick="openModal(${property.id})">View Details</button>
+              <button class="btn btn-outline" onclick="toggleSave(${property.id})">${isSaved ? '♥ Saved' : '♡ Save'}</button>
+              <button class="btn btn-outline" onclick="addToCart(${property.id})">${isInCart ? '✓ Added' : '＋ Cart'}</button>
+            </div>
+          </div>
+        </article>`;
+    }
+
+    function updateCounts() {
+      cartCount.textContent = cart.length;
+      savedCount.textContent = saved.length;
+      mobileCartCount.textContent = cart.length;
+      mobileSavedCount.textContent = saved.length;
+    }
+
+    function renderCart() {
+      if (!cart.length) {
+        cartItems.innerHTML = '';
+        cartEmpty.style.display = 'block';
+        return;
+      }
+
+      cartEmpty.style.display = 'none';
+      cartItems.innerHTML = cart.map((id) => {
+        const property = properties.find((item) => item.id === id);
+        if (!property) return '';
+        return `<div class="cart-item"><strong>${property.title}</strong><span>${property.location} · ${property.price}</span><button class="remove-btn" onclick="removeFromCart(${property.id})">Remove</button></div>`;
+      }).join('');
+    }
+
+    function renderProperties(list) {
+      propertiesGrid.innerHTML = list.map(createPropertyCard).join('');
+      revealOnScroll();
+    }
+
+    function updateModalButtons() {
+      if (currentModalId === null) return;
+      modalSaveBtn.textContent = saved.includes(currentModalId) ? '♥ Saved' : '♡ Save';
+      modalCartBtn.textContent = cart.includes(currentModalId) ? '✓ Added to Cart' : '＋ Add to Cart';
+    }
+
+    function addToCart(id) {
+      if (!cart.includes(id)) cart.push(id);
+      updateCounts();
+      renderCart();
+      cartPanel.classList.add('show');
+      filterProperties();
+      updateModalButtons();
+    }
+
+    function removeFromCart(id) {
+      cart = cart.filter((item) => item !== id);
+      updateCounts();
+      renderCart();
+      filterProperties();
+      updateModalButtons();
+    }
+
+    function toggleSave(id) {
+      if (saved.includes(id)) {
+        saved = saved.filter((item) => item !== id);
+      } else {
+        saved.push(id);
+      }
+      updateCounts();
+      filterProperties();
+      updateModalButtons();
+    }
+
+    function filterProperties() {
+      const keyword = searchInput.value.trim().toLowerCase();
+      const selectedType = typeFilter.value;
+      const selectedPrice = priceFilter.value;
+      const selectedStatus = statusFilter.value;
+
+      const filtered = properties.filter((property) => {
+        const matchesCategory = activeCategory === 'all'
+          ? true
+          : activeCategory === 'luxury'
+            ? property.category === 'luxury'
+            : property.status === activeCategory;
+
+        const matchesKeyword = property.title.toLowerCase().includes(keyword) || property.location.toLowerCase().includes(keyword);
+        const matchesType = selectedType === 'all' ? true : property.type === selectedType;
+        const matchesStatus = selectedStatus === 'all' ? true : property.status === selectedStatus;
+
+        let matchesPrice = true;
+        if (selectedPrice === 'low') matchesPrice = property.numericPrice < 30;
+        if (selectedPrice === 'mid') matchesPrice = property.numericPrice >= 30 && property.numericPrice <= 70;
+        if (selectedPrice === 'high') matchesPrice = property.numericPrice > 70;
+
+        return matchesCategory && matchesKeyword && matchesType && matchesStatus && matchesPrice;
+      });
+
+      renderProperties(filtered);
+    }
+
+    function showSavedProperties() {
+      const savedProperties = properties.filter((property) => saved.includes(property.id));
+      renderProperties(savedProperties);
+    }
+
+    function openModal(id) {
+      const property = properties.find((item) => item.id === id);
+      if (!property) return;
+
+      currentModalId = id;
+      modalVideo.poster = property.image;
+      modalVideoSource.src = property.video;
+      modalVideo.load();
+      modalTitle.textContent = property.title;
+      modalPrice.textContent = property.price;
+      modalLocation.textContent = property.location;
+      modalDescription.textContent = property.description;
+      modalBeds.textContent = property.beds;
+      modalBaths.textContent = property.baths;
+      modalArea.textContent = property.area;
+      modalType.textContent = capitalize(property.type);
+      modalStatus.textContent = property.status === 'sale' ? 'For Sale' : 'For Rent';
+      updateModalButtons();
+      propertyModal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+      modalVideo.play().catch(() => {});
+    }
+
+    function closeModal() {
+      propertyModal.classList.remove('show');
+      document.body.style.overflow = '';
+      modalVideo.pause();
+    }
+
+    function revealOnScroll() {
+      document.querySelectorAll('.reveal').forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight * 0.92) {
+          el.classList.add('visible');
+        }
+      });
+    }
+
+    filterButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        filterButtons.forEach((btn) => btn.classList.remove('active'));
+        button.classList.add('active');
+        activeCategory = button.dataset.category;
+        filterProperties();
+      });
+    });
+
+    searchBtn.addEventListener('click', filterProperties);
+    searchInput.addEventListener('input', filterProperties);
+    typeFilter.addEventListener('change', filterProperties);
+    priceFilter.addEventListener('change', filterProperties);
+    statusFilter.addEventListener('change', filterProperties);
+
+    modalSaveBtn.addEventListener('click', () => {
+      if (currentModalId !== null) toggleSave(currentModalId);
+    });
+
+    modalCartBtn.addEventListener('click', () => {
+      if (currentModalId !== null) addToCart(currentModalId);
+    });
+
+    modalClose.addEventListener('click', closeModal);
+    propertyModal.addEventListener('click', (e) => {
+      if (e.target === propertyModal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    menuToggle.addEventListener('click', () => {
+      mobileMenu.classList.toggle('show');
+    });
+
+    document.querySelectorAll('.mobile-links a').forEach((link) => {
+      link.addEventListener('click', () => mobileMenu.classList.remove('show'));
+    });
+
+    cartBtn.addEventListener('click', () => {
+      cartPanel.classList.toggle('show');
+      renderCart();
+    });
+
+    mobileCartBtn.addEventListener('click', () => {
+      cartPanel.classList.toggle('show');
+      renderCart();
+    });
+
+    savedBtn.addEventListener('click', showSavedProperties);
+    mobileSavedBtn.addEventListener('click', showSavedProperties);
+
+    closeCartBtn.addEventListener('click', () => {
+      cartPanel.classList.remove('show');
+    });
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formMessage.textContent = 'Your inquiry has been received. Our team will contact you shortly.';
+      formMessage.classList.add('success');
+      contactForm.reset();
+    });
+
+    window.addEventListener('scroll', revealOnScroll);
+    window.addEventListener('load', revealOnScroll);
+
+    renderProperties(properties);
+    updateCounts();
+    renderCart();
+
+    window.openModal = openModal;
+    window.addToCart = addToCart;
+    window.removeFromCart = removeFromCart;
+    window.toggleSave = toggleSave;
+
+    console.assert(Array.isArray(properties), 'properties should be an array');
+    console.assert(typeof createPropertyCard(properties[0]) === 'string', 'createPropertyCard should return HTML');
+    console.assert(cart.length === 0 && saved.length === 0, 'cart and saved should start empty');
+  </script>
+</body>
+</html>
